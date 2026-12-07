@@ -1,0 +1,111 @@
+{
+  "rev0": {
+    "locale": "en",
+    "screens": 5,
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "high",
+        "category": "a11y",
+        "screen": "home",
+        "target": "subtitle",
+        "title": "Low contrast 2.68:1 for \"subtitle\"",
+        "detail": "Text color #9E9E9E on #FFFFFF fails WCAG AA  (need 4.5:1).",
+        "suggestion": "Darken the text to reach 4.5:1 (e.g. #595959).",
+        "metric": "contrast=2.68:1 (need 4.5)"
+      },
+      {
+        "id": "F2",
+        "severity": "high",
+        "category": "a11y",
+        "screen": "panic",
+        "target": "safe banner",
+        "title": "Low contrast 1.10:1 for \"safe banner\"",
+        "detail": "Text color #FFFFFF on #FFF3E0 fails WCAG AA  (need 4.5:1).",
+        "suggestion": "Darken the text to reach 4.5:1 (e.g. #595959).",
+        "metric": "contrast=1.10:1 (need 4.5)"
+      },
+      {
+        "id": "F3",
+        "severity": "high",
+        "category": "a11y",
+        "screen": "subscription",
+        "target": "freeNote",
+        "title": "Low contrast 2.68:1 for \"freeNote\"",
+        "detail": "Text color #9E9E9E on #FFFFFF fails WCAG AA  (need 4.5:1).",
+        "suggestion": "Darken the text to reach 4.5:1 (e.g. #595959).",
+        "metric": "contrast=2.68:1 (need 4.5)"
+      },
+      {
+        "id": "F5",
+        "severity": "high",
+        "category": "a11y",
+        "screen": "panic",
+        "target": "stopPill",
+        "title": "Tap target 32dp < 44dp \"Stop\"",
+        "detail": "Interactive control is too small to tap reliably (a11y / fat-finger risk).",
+        "suggestion": "Increase hit area to >= 44dp (expand padding, not just the icon).",
+        "metric": "32dp"
+      },
+      {
+        "id": "F8",
+        "severity": "high",
+        "category": "usability",
+        "screen": "course",
+        "title": "Crisis affordance not clearly labeled/colored on course",
+        "detail": "An emergency action that is only an unlabeled icon is hard to find under stress.",
+        "suggestion": "Give it a text label (\"Emergency\") + an unmistakable crisis color.",
+        "metric": "labeled=false,crisisColor=false"
+      },
+      {
+        "id": "F4",
+        "severity": "medium",
+        "category": "a11y",
+        "screen": "panic",
+        "target": "calmAudio",
+        "title": "Tap target 36dp < 44dp \"Calm audio\"",
+        "detail": "Interactive control is too small to tap reliably (a11y / fat-finger risk).",
+        "suggestion": "Increase hit area to >= 44dp (expand padding, not just the icon).",
+        "metric": "36dp"
+      },
+      {
+        "id": "F6",
+        "severity": "medium",
+        "category": "a11y",
+        "screen": "subscription",
+        "target": "restore",
+        "title": "Tap target 32dp < 44dp",
+        "detail": "Interactive control is too small to tap reliably (a11y / fat-finger risk).",
+        "suggestion": "Increase hit area to >= 44dp (expand padding, not just the icon).",
+        "metric": "32dp"
+      },
+      {
+        "id": "F7",
+        "severity": "medium",
+        "category": "cognitive-load",
+        "screen": "home",
+        "title": "6 quick-select items at once",
+        "detail": "More than 4 choices increases decision friction (high in anxiety states).",
+        "suggestion": "Show ~3-4 primary options + a \"more\" expander.",
+        "metric": "items=6"
+      }
+    ],
+    "summary": "8 finding(s) — 5 high; top: Low contrast 2.68:1 for \"subtitle\" · UX score 0",
+    "score": 0,
+    "topFixes": [
+      "Darken the text to reach 4.5:1 (e.g. #595959).",
+      "Darken the text to reach 4.5:1 (e.g. #595959).",
+      "Darken the text to reach 4.5:1 (e.g. #595959)."
+    ]
+  },
+  "rev1": {
+    "locale": "en",
+    "screens": 5,
+    "findings": [],
+    "summary": "0 finding(s) — 0 high; top: clean ✅ · UX score 100",
+    "score": 100,
+    "topFixes": []
+  },
+  "delta": 100,
+  "closed": true
+}

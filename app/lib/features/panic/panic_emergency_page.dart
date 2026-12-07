@@ -94,6 +94,12 @@ class _Banner extends StatelessWidget {
             child: Text(
               text,
               style: TextStyle(
+                // UX fix (audit F-a11y): guarantee AA contrast on the light banner
+                // backgrounds — dark brown on the orange50 danger banner, onPrimaryContainer
+                // on the accent (primaryContainer) banner.
+                color: onDanger
+                    ? const Color(0xFF3E2723)
+                    : Theme.of(context).colorScheme.onPrimaryContainer,
                 fontSize: 16,
                 fontWeight: onDanger ? FontWeight.bold : FontWeight.w600,
                 height: 1.35,

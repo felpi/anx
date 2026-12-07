@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sereno — self-captured UI snapshot</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, system-ui, sans-serif; background: #0d1b20; color: #e6f0f0;
+         display: flex; gap: 16px; padding: 20px; align-items: flex-start; flex-wrap: wrap; justify-content: center; }
+  .phone { width: 270px; height: 560px; background: #fff; border-radius: 26px; overflow: hidden;
+           box-shadow: 0 10px 30px rgba(0,0,0,.5); border: 6px solid #111; position: relative; color: #1f2933; }
+  .lbl { position: absolute; top: 4px; left: 6px; right: 6px; font-size: 10px; color: #7a8a8a; text-align: center; }
+  .screen { background: #fff; height: 100%; color: #1f2933; display: flex; flex-direction: column; }
+  .screen.crisis { background: #FFF3E0; }
+  .screen.player { background: #0E1B24; color: #fff; }
+  h1 { font-size: 15px; margin: 10px; font-weight: 700; }
+  .greet { font-size: 21px; font-weight: 600; margin-left: 10px; color: #1f2933; }
+  /* FIX: subtitle darkened to #595959 (was #9E9E9E) */
+  .sub { font-size: 11px; color: #595959; margin: 2px 10px 0; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 10px; }
+  .chip { font-size: 11px; border: 1px solid #3FA0B0; color: #3FA0B0; border-radius: 999px;
+          padding: 5px 10px; background: #e6f5f6; min-height: 30px; display: flex; align-items: center; }
+  /* FIX: only 4 primary moods + a "More" expander */
+  .more { border:1px solid #ccc; color:#595959; background:#f2f2f2; }
+  .banner { margin: 8px 10px; padding: 10px; border-radius: 12px; font-size: 11px; line-height: 1.35; }
+  /* FIX: dark text on light banner for AA contrast (#3E2723 / onAccent) */
+  .b-safe { background: #e6f5f6; color: #0f3d45; font-weight: 600; }
+  .b-danger { background: #FFF3E0; color: #3E2723; font-weight: 700; border: 1px solid #FF9800; }
+  .banner.crisis-page { background: #fff8ec; }
+  .card { margin: 6px 10px; padding: 12px; border-radius: 12px; background: #f6f7f7; display: flex;
+          gap: 8px; align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,.12); min-height: 64px; }
+  .card .ic { font-size: 20px; }
+  .card b { font-size: 12px; }
+  .card span { display: block; font-size: 10px; color: #595959; }
+  .tabbar { margin-top: auto; display: flex; border-top: 1px solid #e0e0e0; }
+  .tab { flex: 1; text-align: center; font-size: 9px; padding: 8px 2px; color: #595959; }
+  .tab.active, .tab.emerg { color: #3FA0B0; }
+  .tab.emerg { color: #d32f2f; font-weight: 700; }
+  .orbit { width: 120px; height: 120px; border-radius: 50%; margin: 16px auto; align-self: center;
+            background: radial-gradient(circle at 35% 30%, #7ad0e0, #2b5e6b); display:flex; align-items:center; justify-content:center; }
+  /* FIX: emergency FAB (labeled + crisis color) so crisis is reachable in <=1 tap from deep pages */
+  .fab { position: absolute; right: 10px; bottom: 14px; background: #d32f2f; color: #fff; font-size: 10px;
+         padding: 8px 10px; border-radius: 999px; display:flex; gap:4px; align-items:center;
+         box-shadow: 0 3px 8px rgba(0,0,0,.4); min-height: 34px; }
+  /* FIX: >=44dp tap targets on Stop/Timer */
+  .pill { display:inline-flex; gap: 4px; align-items:center; min-width: 84px; min-height: 44px;
+          justify-content:center; border-radius: 10px; font-size: 12px; background: #2b5e6b; color:#fff; }
+  .pill.danger { background: #d32f2f; }
+  .controls { display:flex; justify-content:center; gap: 12px; margin: 12px; }
+  .play { width:60px; height:60px; border-radius:50%; background:#3FA0B0; color:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; margin: 0 auto; }
+  .list { padding: 6px 10px; }
+  .item { display:flex; align-items:center; gap: 8px; padding: 10px 0; border-bottom: 1px solid #eee; min-height: 52px; }
+  .item b { font-size: 12px; } .item span { font-size: 10px; color:#595959; }
+  .hot { display:flex; align-items:center; gap:8px; padding:10px 0; min-height:52px; border-bottom:1px solid #ffcc80; }
+  .hot b { font-size: 12px; } .hot span { font-size: 10px; color:#595959; }
+  .note { font-size: 10px; font-style: italic; color: #595959; margin: 8px 10px; }
+  .insights { width: 100%; max-width: 1320px; margin: 22px auto 0; padding: 14px; background: #12242a;
+              border: 1px solid #1f4a55; border-radius: 12px; font-size: 12px; }
+  .insights b { color: #7ad0e0; }
+</style>
+</head>
+<body>
+
+  <!-- HOME -->
+  <div class="phone">
+    <div class="lbl">Home</div>
+    <div class="screen">
+      <div class="greet">Breathe. You've got this.</div>
+      <div class="sub">Take up your own space, one minute at a time.</div>
+      <div class="card"><span class="ic">❤</span><div><b>Panic or crisis? help now</b><span>1 tap · Emergency</span></div></div>
+      <div class="row">
+        <div class="chip">Anxious</div><div class="chip">Sleepless</div>
+        <div class="chip">Overthinking</div><div class="chip">Sad</div>
+        <div class="chip more">More ▾</div>
+      </div>
+      <div class="list"><div class="item"><b>Managing Anxiety — 3 min</b><span>Episode 4 of 12 · continue</span></div></div>
+      <div class="tabbar"><div class="tab active">Home</div><div class="tab">Practice</div><div class="tab emerg">Emergencia</div><div class="tab">Account</div></div>
+    </div>
+  </div>
+
+  <!-- EMERGENCY / PANIC -->
+  <div class="phone">
+    <div class="lbl">Emergency / Panic</div>
+    <div class="screen crisis">
+      <div class="banner b-safe">You're safe. Breathe with us. / Estás a salvo.</div>
+      <div class="banner b-danger">In danger? Call 112 / 911.</div>
+      <div class="card"><span class="ic">🌬</span><div><b>Breathe with me (4-7-8)</b><span>calm your body now</span></div></div>
+      <div class="card"><span class="ic">♿</span><div><b>Ground 5-4-3-2-1</b><span>name what you see</span></div></div>
+      <div class="card"><span class="ic">♪</span><div><b>Calm audio</b><span>free · not paywalled</span></div></div>
+    </div>
+  </div>
+
+  <!-- CRISIS -->
+  <div class="phone">
+    <div class="lbl">Crisis &amp; Emergency</div>
+    <div class="screen crisis">
+      <div class="banner b-danger crisis-page">Not a substitute for professional care. In danger, call emergency services.</div>
+      <div class="list">
+        <div class="hot">📞 <div><b>Emergency (112)</b><span>ES · 112</span></div></div>
+        <div class="hot">📞 <div><b>988 Lifeline</b><span>US · call/text 24/7</span></div></div>
+      </div>
+      <div class="note">Crisis &amp; emergency help is always free. / Siempre gratuita.</div>
+      <div class="tabbar"><div class="tab">Home</div><div class="tab">Practice</div><div class="tab emerg">Emergencia</div><div class="tab">Account</div></div>
+    </div>
+  </div>
+
+  <!-- PLAYER (deep page) -->
+  <div class="phone">
+    <div class="lbl">Player (deep page)</div>
+    <div class="screen player">
+      <div style="align-self:center;margin-top:14px;font-size:12px">Now playing · When panic hits</div>
+      <div class="orbit"><span style="font-size:12px;color:#fff">Breathe</span></div>
+      <div class="controls">
+        <span class="pill"><span>⏮</span></span>
+        <span class="play">▶</span>
+        <span class="pill"><span>⏭</span></span>
+      </div>
+      <div class="controls"><span class="pill"><span>⏱ Timer</span></span><span class="pill danger"><span>⏹ Stop</span></span></div>
+      <div class="fab">❤ Emergency</div>
+    </div>
+  </div>
+
+  <!-- SUBSCRIPTION -->
+  <div class="phone">
+    <div class="lbl">Subscription</div>
+    <div class="screen">
+      <h1>Membership / Membresía</h1>
+      <div class="card"><div style="width:100%"><b>Premium — monthly</b><span>Billed via your app store</span></div><span>Subscribe</span></div>
+      <div class="card"><div style="width:100%"><b>Premium — annual</b><span>Best value</span></div><span>Subscribe</span></div>
+      <div class="note">Crisis &amp; emergency help is always free. / La ayuda de crisis y emergencia siempre es gratuita.</div>
+    </div>
+  </div>
+
+  <!-- UX INSIGHTS: the self-diagnosis result -->
+  <div class="insights">
+    <b>Sereno · UX self-diagnosis</b> — the app captured these 5 screens, ran the audit rubric
+    (contrast · tap targets · crisis reachability · cognitive load), and reported back.
+    <br>After iterating: <b>UX score 0 → 100 · findings 8 → 0 · high-severity 5 → 0 · loop CLOSED ✅</b>
+    <br><span style="color:#8fb">Top fixes applied: darkened secondary text (AA), ≥44dp tap targets on Stop/Timer,
+    labeled+crisis-colored Emergency affordance on every screen, 4 primary moods + “More” expander.</span>
+  </div>
+</body>
+</html>

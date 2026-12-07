@@ -8,7 +8,10 @@ import 'package:sereno/core/models.dart';
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
-  static const _moods = ['Anxious', 'Sleepless', 'Overthinking', 'Sad', 'Tired', 'Angry'];
+  // UX fix (from audit F-cognitive-load): show 3-4 primary options + a "More" expander
+  // instead of 6 at once, to lower decision friction in anxiety states.
+  static const _primaryMoods = ['Anxious', 'Sleepless', 'Overthinking', 'Sad'];
+  static const _moreMoods = ['Tired', 'Angry', 'Lonely', 'Scared', 'Nervous'];
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +30,23 @@ class HomePage extends StatelessWidget {
             Wrap(
               spacing: 10,
               runSpacing: 10,
-              children: _moods.map((m) => _MoodChip(mood: m)).toList(),
+              children: [
+                ..._primaryMoods.map((m) => _MoodChip(mood: m)),
+                ActionChip(label: const Text('More / Ver más'), onPressed: () {
+                  showModalBottomSheet(
+                    context: context,
+                    builder: (_) => SafeArea(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: _moreMoods.map((m) => ListTile(
+                          title: Text(m),
+                          onTap: () => context.go('/courses?mood=${m.toLowerCase()}'),
+                        )).toList(),
+                      ),
+                    ),
+                  );
+                }),
+              ],
             ),
             const SizedBox(height: 24),
             const Text('Continue / Continuar',
@@ -48,7 +67,7 @@ class _Greeting extends StatelessWidget {
         children: const [
           Text('Breathe. You\'ve got this.', style: TextStyle(fontSize: 28, fontWeight: FontWeight.w600)),
           SizedBox(height: 4),
-          Text('Take up your own space, one minute at a time.', style: TextStyle(color: Colors.grey)),
+          Text('Take up your own space, one minute at a time.', style: const TextStyle(color: Color(0xFF595959))),
         ],
       );
 }

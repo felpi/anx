@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sereno/core/models.dart';
+import 'package:sereno/features/panic/panic_emergency_page.dart';
 
 /// Audio player for ElevenLabs-narrated episodes. Foreground playback with lock-
 /// screen controls, a sleep timer (for sleep content), and an optional transcript +
@@ -18,6 +19,16 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // UX fix (audit F-crisis-reachability): from deep/full-screen pages the user must
+      // still reach crisis help in <=2 taps — a persistent, labeled, crisis-colored FAB.
+      floatingActionButton: FloatingActionButton.extended(
+        backgroundColor: Colors.red.shade700,
+        onPressed: () => Navigator.of(context).push(
+          MaterialPageRoute(builder: (_) => const PanicEmergencyPage()),
+        ),
+        icon: const Icon(Icons.favorite),
+        label: const Text('Emergency / Crisis'),
+      ),
       body: SafeArea(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -79,6 +90,8 @@ class _Pill extends StatelessWidget {
   Widget build(BuildContext context) => ElevatedButton(
         style: ElevatedButton.styleFrom(
           backgroundColor: danger ? Colors.red.shade700 : null,
+          // UX fix (audit F-a11y): >= 44dp tap target for Stop/Timer, incl. emergency Stop.
+          minimumSize: const Size(84, 44),
         ),
         onPressed: () {},
         child: Row(mainAxisSize: MainAxisSize.min, children: [

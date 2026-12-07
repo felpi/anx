@@ -28,7 +28,7 @@ class SubscriptionPage extends ConsumerWidget {
             style: Theme.of(context)
                 .textTheme
                 .bodySmall
-                ?.copyWith(color: Colors.grey, fontStyle: FontStyle.italic),
+                ?.copyWith(color: const Color(0xFF595959), fontStyle: FontStyle.italic),
           ),
         ],
       ),
