@@ -1,0 +1,8 @@
+boto3>=1.34
+requests>=2.31
+Pillow>=10.0
+python-multipart>=0.0.9
+
+# Lambda zip includes handler.py + common.py (see Makefile:zip).
+# In a real project, vendored dependencies are zipped next to handler.py.
+

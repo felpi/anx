@@ -1,0 +1,111 @@
+# Sereno AppSync GraphQL schema — content catalog + progress + server-side entitlement.
+# Public reads are limited to `status = published`. `entitlementStatus` is a private
+# resolver -> entitlement_check Lambda, so a tampered client can't grant itself access.
+
+type LocalizableString { en: String, es: String  }
+
+enum MediaType { audio video article interactive }
+enum ContentStatus { draft generating review published archived }
+enum EpisodeStatus { not_started in_progress completed }
+enum CrisisType { hotline guide emergency }
+
+type Topic {
+  id: ID!, name: LocalizableString!, icon: String, ordering: Int, parentTopicId: ID
+}
+
+type Course {
+  id: ID!
+  topicId: ID!
+  title: LocalizableString!
+  description: LocalizableString!
+  durationMin: Int!
+  tags: [LocalizableString!]
+  thumbnailS3Key: String
+  isFree: Boolean!
+  requiresEntitlement: String          # "Premium" | "Starter" | null
+  isCrisis: Boolean!
+  isPanic:  Boolean!
+  contentVersion: Int!
+  status: ContentStatus!
+}
+
+type Episode {
+  id: ID!
+  courseId: ID!
+  index: Int!
+  mediaType: MediaType!
+  title: LocalizableString!
+  summary: LocalizableString!
+  durationSec: Float!
+  audioS3Key: String
+  videoS3Key: String
+  videoPosterS3Key: String
+  transcript: LocalizableString
+  isCrisis: Boolean!
+  isPanic:  Boolean!
+  groundingType: String
+  free: Boolean!
+  requiresEntitlement: String
+  mediaUrl: String            # resolver -> signed S3 URL, gated server-side
+}
+
+type CrisisResource {
+  id: ID!
+  type: CrisisType!
+  countryCode:  String!     # ISO3166-1 or GLOBAL (localized per country)
+  name: LocalizableString!
+  phone: LocalizableString!
+  url: String
+  hours: String
+  isEmergency: Boolean!
+  notes: LocalizableString
+}
+
+type Entitlement {
+  userId: ID!
+  entitlements: [String!]
+  planId: String
+  status: String            # active | in_trial | past_due | expired | canceled
+  currentPeriodEnd: String
+}
+
+type UxFinding {
+  id: ID! severity: String category: String title: String
+  detail: String suggestion: String target: String confidence: Float
+}
+type UxRun { runId: ID! locale: String device: String feature: String intent: String
+  status: String findings: [UxFinding!] summary: String model: String }
+
+type Query {
+  topics: [Topic!]!
+  courses(topicId: ID, page: Int): [Course!]!
+  course(id: ID!): Course
+  episodes(courseId: ID!, page: Int): [Episode!]!
+  crisisResources(countryCode: String): [CrisisResource!]!
+  entitlementStatus(userId: ID): Entitlement      # -> entitlement_check Lambda
+  uxRuns(limit: Int): [UxRun!]!
+}
+
+type Subscription {
+  # Delta-sync: publish when contentVersion changes.
+  onContentChange(sinceVersion: Int): [Course!]
+}
+
+type Mutation {
+  # Auth-only. Crisis/panic are free so no entitlement is checked here for them.
+  upsertProgress(userId: ID!, courseId: ID!, episodeId: ID!, status: EpisodeStatus!,
+                 minutesThisTime: Int, checkins: [Checkin]): Progress!
+  submitUxAuditRun(input: UxAuditRunInput!): UxRun!
+  # server-only, called by the revenuecat_webhook Lambda identity
+  upsertEntitlement(userId: ID!, entitlements: [String!], planId: String,
+                    status: String, currentPeriodEnd: String): Entitlement!
+}
+
+input Checkin { date: String, mood: String, note: LocalizableString }
+input UxAuditRunInput { runId: ID! locale: String device: String feature: String
+  intent: String framesS3Prefix: ID! }
+type Progress { userId: ID! episodeId: ID! status: EpisodeStatus! streak: Int totalMinutes: Int }
+
+# Content writes from the Admin/CMS + pipeline run under a trusted service role, with
+# status transitions draft -> generating -> review -> published, never to published
+# without the review-gate.

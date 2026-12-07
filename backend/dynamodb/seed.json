@@ -1,0 +1,111 @@
+{
+  "_comment": "Seed content incl. panic + crisis tracks. Crisis/panic items are free and NOT paywalled. Load via scripts/seed.sh.",
+  "topics": [
+    { "id": "anxiety", "name": { "en": "Calming Anxiety", "es": "Calmar la ansiedad" }, "icon": "psychology" },
+    { "id": "panic", "name": { "en": "Panic Attacks", "es": "Ataques de panico" }, "icon": "bolt", "isCrisis": true },
+    { "id": "crisis", "name": { "en": "Crisis & Emergency", "es": "Crisis y emergencia" }, "icon": "favorite", "isCrisis": true },
+    { "id": "sleep", "name": { "en": "Sleep", "es": "Dormir" }, "icon": "dark_mode" }
+  ],
+  "courses": [
+    {
+      "id": "panic-101",
+      "topicId": "panic",
+      "status": "published",
+      "contentVersion": 1,
+      "durationMin": 15,
+      "isCrisis": true,
+      "isPanic": true,
+      "isFree": true,
+      "requiresEntitlement": null,
+      "title": { "en": "Managing Panic Attacks", "es": "Gestionar los ataques de panico" },
+      "description": { "en": "In-the-moment tools: breathing, grounding, reassurance.", "es": "Herramientas en el momento: respiracion, enraizamiento, consuelo." },
+      "tags": [{ "en": "emergency", "es": "emergencia" }],
+      "episodes": [
+        {
+          "id": "panic-101-e1",
+          "title": { "en": "When panic hits", "es": "Cuando llega el panico" },
+          "mediaType": "audio",
+          "groundingType": "box-breathing",
+          "narrationVoiceEn": "elevenlabs-voice-calm",
+          "transcript": {
+            "en": "Stay with me. We will breathe together.",
+            "es": "Quedate conmigo. Vamos a respirar juntos."
+          },
+          "isCrisis": true,
+          "isPanic": true,
+          "free": true
+        },
+        {
+          "id": "panic-101-e2",
+          "title": { "en": "5-4-3-2-1 grounding", "es": "Enraizamiento 5-4-3-2-1" },
+          "mediaType": "interactive",
+          "groundingType": "5-4-3-2-1",
+          "isCrisis": true,
+          "isPanic": true,
+          "free": true
+        },
+        {
+          "id": "panic-101-e3",
+          "title": { "en": "Understanding the response", "es": "Entender la respuesta" },
+          "mediaType": "video",
+          "narrationVoiceEs": "elevenlabs-es-calm",
+          "isCrisis": false,
+          "isPanic": false,
+          "free": false,
+          "requiresEntitlement": "Premium"
+        }
+      ]
+    },
+    {
+      "id": "crisis-now",
+      "topicId": "crisis",
+      "status": "published",
+      "contentVersion": 1,
+      "durationMin": 10,
+      "isCrisis": true,
+      "isPanic": false,
+      "isFree": true,
+      "requiresEntitlement": null,
+      "title": { "en": "Crisis Support Now", "es": "Apoyo en crisis ahora" },
+      "description": { "en": "What to do, who to call, how to stay safe.", "es": "Que hacer, a quien llamar, como mantenerse a salvo." },
+      "episodes": [
+        {
+          "id": "crisis-now-e1",
+          "title": { "en": "You are not alone", "es": "No estas solo/a" },
+          "mediaType": "audio",
+          "narrationVoiceEn": "elevenlabs-voice-hope",
+          "isCrisis": true,
+          "free": true
+        }
+      ]
+    },
+    {
+      "id": "anxiety-basics",
+      "topicId": "anxiety",
+      "status": "published",
+      "contentVersion": 2,
+      "durationMin": 180,
+      "isCrisis": false,
+      "isPanic": false,
+      "isFree": false,
+      "requiresEntitlement": "Premium",
+      "title": { "en": "Understanding Anxiety", "es": "Entender la ansiedad" },
+      "description": { "en": "A 12-session path to calmer days.", "es": "Una ruta de 12 sesiones para dias mas calmados." },
+      "episodes": [
+        {
+          "id": "anxiety-basics-e1",
+          "title": { "en": "What is anxiety?", "es": "Que es la ansiedad?" },
+          "mediaType": "audio",
+          "narrationVoiceEn": "elevenlabs-voice-calmer",
+          "free": true,
+          "requiresEntitlement": "Premium"
+        }
+      ]
+    }
+  ],
+  "crisisResources": [
+    { "id": "es-112", "type": "emergency", "countryCode": "ES", "name": { "en": "Emergency (112)", "es": "Emergencias (112)" }, "phone": { "en": "112", "es": "112" }, "isEmergency": true },
+    { "id": "es-tesperanza", "type": "hotline", "countryCode": "ES", "name": { "en": "Telefono de la Esperanza", "es": "Telefono de la Esperanza" }, "phone": { "en": "717 003 717", "es": "717 003 717" }, "hours": "24/7", "notes": { "en": "24/7 emotional support", "es": "Atencion emocional 24/7" } },
+    { "id": "us-988", "type": "hotline", "countryCode": "US", "name": { "en": "988 Suicide and Crisis Lifeline", "es": "Linea 988" }, "phone": { "en": "988", "es": "988" }, "notes": { "en": "Call or text, 24/7, free", "es": "Llama o envia texto, 24/7, gratis" } }
+  ]
+}

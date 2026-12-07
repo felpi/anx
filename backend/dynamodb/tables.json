@@ -1,0 +1,36 @@
+{
+  "_comment": "DynamoDB table + global secondary index design. Bilingual content via LocalizableString.{en,es}. See docs/DATAMODEL.md.",
+  "tables": [
+    {
+      "name": "content",
+      "pk": "PK (type#id)",
+      "gsi": [
+        { "name": "byTopic",  "pk": "topicId", "sk": "type#id", "projection": "INCLUDE topicId,status,contentVersion" },
+        { "name": "byStatus", "pk": "status",  "sk": "updatedAt", "projection": "ALL" }
+      ],
+      "notes": "contentVersion enables delta sync + rollback; status gates client visibility."
+    },
+    {
+      "name": "progress",
+      "pk": "userId#episodeId",
+      "gsi": [
+        { "name": "byUser",   "pk": "userId", "sk": "updatedAt" },
+        { "name": "byCourse", "pk": "userId#courseId", "sk": "episodeId" }
+      ],
+      "notes": "cross-device reconciliation uses max-merge on completedAt / streak / totalMinutes."
+    },
+    {
+      "name": "entitlement",
+      "pk": "userId",
+      "notes": "written ONLY by revenuecat_webhook (+ admin override). Client reads via entitlement_check."
+    },
+    {
+      "name": "uxaudit",
+      "pk": "runId",
+      "gsi": [ { "name": "byUser", "pk": "userId", "sk": "capturedAt" } ],
+      "notes": "frames live in S3 /frames/uxaudit/<runId>/ and auto-expire (35d)."
+    }
+  ],
+  "bilingual": "every user-facing field is LocalizableString{en,es}; missing locale falls back to 'en' and emits a translation lint.",
+  "safety": "isCrisis / isPanic courses & episodes are free + not paywalled (asserted in CI)."
+}

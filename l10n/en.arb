@@ -1,0 +1,23 @@
+{
+  "@@locale": "en",
+  "appName": "Sereno",
+  "home.greeting": "Breathe. You've got this.",
+  "home.sub": "Take up your own space, one minute at a time.",
+  "home.whatOnMind": "What's on your mind?",
+  "home.moods": ["Anxious", "Sleepless", "Overthinking", "Sad", "Tired", "Angry"],
+  "home.continue_": "Continue",
+  "emergency.title": "Emergency / Emergencia",
+  "emergency.safe": "You're safe. Breathe with us.",
+  "emergency.danger": "If you are in danger, call local emergency services (e.g. 112 in Spain, 911 in the US).",
+  "emergency.breathe": "Breathe with me (4-7-8)",
+  "emergency.ground": "Ground yourself 5-4-3-2-1",
+  "emergency.calmAudio": "Calm audio",
+  "crisis.title": "Crisis & Emergency",
+  "crisis.disclaimer": "This app supports general wellness and is not a substitute for professional care. In immediate danger, call local emergency services.",
+  "subscription.title": "Membership / Membresía",
+  "subscription.freeNote": "Crisis & Emergency help is always free.",
+  "streak.title": "Your practice",
+  "player.nowPlaying": "Now playing",
+  "ux.title": "UX Insights",
+  "ux.noRuns": "No runs yet."
+}

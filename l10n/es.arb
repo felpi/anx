@@ -1,0 +1,23 @@
+{
+  "@@locale": "es",
+  "appName": "Sereno",
+  "home.greeting": "Respira. Tú puedes.",
+  "home.sub": "Ocupa tu propio espacio, un minuto a la vez.",
+  "home.whatOnMind": "¿Qué sientes?",
+  "home.moods": ["Ansioso", "Sin sueño", "Rememorando", "Triste", "Cansado", "Enfadado"],
+  "home.continue_": "Continuar",
+  "emergency.title": "Emergencia",
+  "emergency.safe": "Estás a salvo. Respira con nosotros.",
+  "emergency.danger": "Si estás en peligro, llama a los servicios de emergencia locales (p. ej. 112 en España).",
+  "emergency.breathe": "Respira conmigo (4-7-8)",
+  "emergency.ground": "Enraízate 5-4-3-2-1",
+  "emergency.calmAudio": "Audio calmante",
+  "crisis.title": "Crisis y Emergencia",
+  "crisis.disclaimer": "Esta app apoya el bienestar general y no sustituye la atención profesional. En caso de peligro inmediato, llama a los servicios de emergencia locales.",
+  "subscription.title": "Membresía",
+  "subscription.freeNote": "La ayuda de crisis y emergencia siempre es gratuita.",
+  "streak.title": "Tu práctica",
+  "player.nowPlaying": "Sonando ahora",
+  "ux.title": "Diagnóstico UX",
+  "ux.noRuns": "No hay análisis todavía."
+}

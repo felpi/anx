@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rm *)",
+      "Bash(rmdir *)",
+      "Bash(cp *)",
+      "Bash(chmod *)",
+      "Bash(do)",
+      "Bash(python3 *)",
+      "Bash(done)",
+      "Bash(do *)",
+      "Bash(.read)",
+      "Bash(try:)",
+      "Bash(__import__)",
+      "Bash(.loads)",
+      "Bash(except *)",
+      "Bash(print)",
+      "Bash(+1)",
+      "Bash(-pre.rfind)",
+      "Bash(py)",
+      "Bash(import *)",
+      "Bash(open)",
+      "Bash(c *)",
+      "Bash('episodes',[])"
+    ]
+  },
+  "$version": 4
+}

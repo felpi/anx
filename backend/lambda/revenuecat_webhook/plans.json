@@ -1,0 +1,10 @@
+{
+ "_comment": "Single source of truth for plans, shared by Admin, client, and the webhook. Configure actual SKUs in the stores + RevenueCat dashboard.",
+ "stores": ["app_store", "play_store"],
+ "plans": [
+   { "id": "starter",       "entitlements": ["Starter"],       "trialDays": 7,  "priceMonthly": 4.99,  "priceAnnual": 39.99, "family": false },
+   { "id": "premium",       "entitlements": ["Premium"],       "trialDays": 14, "priceMonthly": 9.99,  "priceAnnual": 69.99, "family": false },
+   { "id": "premium_family","entitlements": ["PremiumFamily"], "trialDays": 14, "priceMonthly": 12.99, "priceAnnual": 99.99, "family": true }
+ ],
+ "crisis_panic": { "neverPaywall": true, "note": "isCrisis / isPanic content is free + unpaywalled, asserted in CI." }
+}

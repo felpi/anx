@@ -1,0 +1,44 @@
+# Node
+node_modules
+.next
+out
+**/*.tsbuildinfo
+
+# Flutter / Dart
+**/.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+**/ios/Pods
+**/ios/build/
+**/android/.gradle
+**/android/build/
+**/local.properties
+**/.fvm/
+
+# AWS / backend
+backend/terraform/*.tfstate*
+backend/terraform/terraform.tfstate*
+backend/terraform/*.tfvars
+backend/terraform/.terraform
+backend/lambda/**/handler.zip
+backend/lambda/**/__pycache__/
+
+# Env / secrets
+*.env
+.env*
+!/.env.example
+**/secret.g.dart
+**/amplifyconfiguration*.json.local
+**/*secret*
+
+# Misc
+.DS_Store
+*.log
+coverage/
+out/
+dist/
+
+sereno/*
+*.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies

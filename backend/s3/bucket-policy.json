@@ -1,0 +1,28 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyHTTP",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "s3:*",
+      "Resource": "arn:aws:s3:::dev-sereno-content-media/*",
+      "Condition": { "Bool": { "aws:SecureTransport": "false" } }
+    },
+    {
+      "Sid": "SignedGetForMedia",
+      "Effect": "Allow",
+      "Principal": {"AWS": "arn:aws:iam::123456789012:role/sereno-signed-urls"},
+      "Action": ["s3:GetObject"],
+      "Resource": "arn:aws:s3:::dev-sereno-content-media/audio/*",
+      "Condition": { "StringEquals": { "aws:CalledVia": "appsync-dev-sereno-api" } }
+    },
+    {
+      "Sid": "UxFrames",
+      "Effect": "Allow",
+      "Principal": {"AWS": "arn:aws:iam::123456789012:role/sereno-client"},
+      "Action": ["s3:PutObject", "s3:GetObject"],
+      "Resource": "arn:aws:s3:::dev-sereno-content-media/frames/uxaudit/*"
+    }
+  ]
+}

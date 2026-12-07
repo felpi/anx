@@ -1,0 +1,15 @@
+{
+  "_comment": "Pass this to the client (aws_cognito_auth / Amplify Auth) at build per environment. No secrets here.",
+  "dev": {
+    "cognito_region": "us-east-1",
+    "user_pool_id": "us-east-1_xxxxxxxxx",
+    "user_pool_client_id": "xxxxxxxxx",
+    "appsync_api_endpoint": "https://xxxx.appsync-api.us-east-1.amazonaws.com/graphql",
+    "appsync_api_id": "xxxxxxxxxxxx",
+    "appsync_region": "us-east-1",
+    "auth_provide_id": "userPoolClient",
+    "revenuecat_api_key": "app_XXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+  },
+  "prod": { "cognito_region": "us-east-1", "user_pool_id": "us-east-1_yyyyyyyyy", "user_pool_client_id": "yyyyyyyyy",
+            "appsync_api_endpoint": "https://yyyy.appsync-api.us-east-1.amazonaws.com/graphql", "revenuecat_api_key": "app_YYYYYYYYYYYYYYYYYYYY" }
+}
