@@ -32,7 +32,7 @@ def main():
         "input": {"run": {
             "runId": "test-1", "locale": "en", "device": "mac",
             "feature": "Emergency/Panic", "intent": "reach crisis help in <=2 taps",
-            "frames": [{"b64": b64, "name": path.split(SHOT)[-1]}],
+            "frames": [{"b64": b64, "name": pathlib.Path(SHOT).name}],
             "screenModel": {},
         }}
     }

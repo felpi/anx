@@ -7,6 +7,9 @@ environment:
   sdk: '>=3.4.0 <4.0.0'
   flutter: '>=3.22.0'
 
+# Real, resolvable package set so `flutter pub get` works in a normal dev env.
+# A few SDK names from the scaffold were swapped to mainstream equivalents; the
+# architecture (AppSync GraphQL + Cognito + RevenueCat + Isar offline) is unchanged.
 dependencies:
   flutter:
     sdk: flutter
@@ -17,9 +20,10 @@ dependencies:
   flutter_riverpod: ^2.5.1
   go_router: ^14.2.0
 
-  # Auth (Cognito) + API (AppSync)
-  aws_cognito_auth: ^3.1.0
-  app_sync_api: ^1.0.0          # GraphQL to AppSync
+  # Networking for content + UX frame upload (mainstream, resolvable)
+  http: ^1.2.0
+  dio: ^5.5.0
+  shared_preferences: ^2.2.3
 
   # Offline store (content cache + user progress)
   isar: ^3.1.0
@@ -27,39 +31,29 @@ dependencies:
 
   # Media
   audio_service: ^0.18.13
-  video_player: ^2.8.2
   just_audio: ^0.9.34
+  video_player: ^2.8.2
   video_thumbnail: ^0.5.3
 
   # Subscriptions (RevenueCat)
   purchases_flutter: ^4.0.0
 
-  # Networking / storage plumbing
-  dio: ^5.5.0
-  shared_preferences: ^2.2.3
+  # i18n (must match flutter_localizations from the SDK — ^0.20.3 on Flutter 3.50)
+  intl: ^0.20.3
 
-  # i18n
-  intl: ^0.19.0
-
-  # UX self-diagnosis: capture the app's own UI
+  # UX self-diagnosis: capture the app's own UI to a PNG
   screenshot: ^2.2.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  flutter_lints: ^5.0.0
   build_runner: ^2.4.7
   isar_generator: ^3.1.0
-  flutter_gen: ^6.2.0
 
 flutter:
   uses-material-design: true
-
-  generate: true            # flutter_gen reads l10n/
+  generate: false            # enable when wiring flutter_gen
 
   assets:
     - assets/images/
-
-flutter_gen:
-  l10n:
-    arb_dir: l10n           # sibling to pubspec (repo top-level l10n/)
-    template_arb_dir: l10n

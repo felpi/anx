@@ -119,9 +119,10 @@ def handler(event, context):
     run_id = run.get("runId", "run-unknown")
     frames = run.get("frames", [])           # list of {b64, name} in prod
     model_view = run.get("screenModel", {})  # iterable screen model
+    frame_b64s = [f["b64"] if isinstance(f, dict) else f for f in frames]
 
     # 1) REAL vision call over the captured frames
-    result = call_vision(frames, model_view)
+    result = call_vision(frame_b64s, model_view)
     used_real_model = result is not None
     if not result:
         result = rubric_fallback(model_view)

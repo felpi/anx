@@ -7,30 +7,20 @@ import 'package:sereno/core/config/app_config.dart';
 Future<void> main() async {
   // Offline-first: open the local store before the UI so first-run is instant.
   WidgetsFlutterBinding.ensureInitialized();
-  // await OfflineDb().open();
-  // final rc = await Purchases.initConfiguration(AppConfig.revenueCatApiKey);
+  // await OfflineDb.open();
   runApp(
-    UncontrolledProviderScope(
-      providerContainer: ProviderContainer(),
+    // Riverpod wraps the app; the real app passes a configured ProviderContainer
+    // and initial locale/locale-resolver after Cognito + RevenueCat init.
+    ProviderScope(
       child: SerenoApp(),
-      locale: AppConfig.defaultLocale,
-      supportedLocales: AppConfig.supportedLocales,
     ),
   );
 }
 
-// Local wrapper so locale handling stays in one place before the real generated
-// AppLocalizations is wired by flutter_gen.
+/// Entry widget. Holds locale handling in one place; the real generated
+/// AppLocalizations is wired when flutter_gen is enabled.
 class SerenoApp extends StatelessWidget {
-  const SerenoApp(
-      {super.key,
-      required this.providerContainer,
-      required this.locale,
-      required this.supportedLocales});
-
-  final ProviderContainer providerContainer;
-  final Locale locale;
-  final List<Locale> supportedLocales;
+  const SerenoApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -39,8 +29,8 @@ class SerenoApp extends StatelessWidget {
       theme: SerenoTheme.light,
       darkTheme: SerenoTheme.dark,
       themeMode: ThemeMode.system,
-      supportedLocales: supportedLocales,
-      locale: locale,
+      supportedLocales: AppConfig.supportedLocales,
+      locale: AppConfig.defaultLocale,
       routerConfig: SerenoRouter.root(),
     );
   }

@@ -1,0 +1,2 @@
+# Static assets (icons, course thumbnails, AI video posters) go here.
+# The app also pulls remote media via signed S3 URLs.

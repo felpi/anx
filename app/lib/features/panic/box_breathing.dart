@@ -29,7 +29,10 @@ class _BoxBreathingState extends State<BoxBreathing> with SingleTickerProviderSt
     // Advance phase every 4s to match each box side.
     _ticker = Stream.periodic(const Duration(seconds: 4)).listen((_) {
       if (!mounted) return;
-      setState(() => _phase = (_phase + 1) % _phases.length, _count = 0);
+      setState(() {
+        _phase = (_phase + 1) % _phases.length;
+        _count = 0;
+      });
     });
   }
 
