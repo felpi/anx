@@ -68,6 +68,7 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
 }
 
 class _BreathingOrbit extends StatelessWidget {
+  const _BreathingOrbit();
   @override
   Widget build(BuildContext context) => Container(
         width: 180,

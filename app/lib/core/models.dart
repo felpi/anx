@@ -93,7 +93,7 @@ class Episode {
   });
 
   /// Crisis + panic content and `free` episodes are never paywalled.
-  bool isGated(this Entitlements e) =>
+  bool isGated(Entitlements e) =>
       !free && !isCrisis && !isPanic && (requiresEntitlement != null);
 }
 

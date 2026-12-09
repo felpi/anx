@@ -61,13 +61,14 @@ class HomePage extends StatelessWidget {
 }
 
 class _Greeting extends StatelessWidget {
+  const _Greeting();
   @override
   Widget build(BuildContext context) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: const [
           Text('Breathe. You\'ve got this.', style: TextStyle(fontSize: 28, fontWeight: FontWeight.w600)),
           SizedBox(height: 4),
-          Text('Take up your own space, one minute at a time.', style: const TextStyle(color: Color(0xFF595959))),
+          Text('Take up your own space, one minute at a time.', style: TextStyle(color: Color(0xFF595959))),
         ],
       );
 }
@@ -86,8 +87,10 @@ class _EmergencyShortcut extends StatelessWidget {
             child: Row(children: const [
               Icon(Icons.favorite),
               SizedBox(width: 12),
-              Text('Panic or crisis? Get help now / ¿Pánico o crisis? Ayuda ahora',
-                  style: TextStyle(fontWeight: FontWeight.bold, color: Colors.orange)),
+              Expanded(
+                child: Text('Panic or crisis? Get help now / ¿Pánico o crisis? Ayuda ahora',
+                    style: TextStyle(fontWeight: FontWeight.bold, color: Colors.orange)),
+              ),
             ]),
           ),
         ),
@@ -105,6 +108,7 @@ class _MoodChip extends StatelessWidget {
 }
 
 class _ContinueCard extends StatelessWidget {
+  const _ContinueCard();
   @override
   Widget build(BuildContext context) => Card(
         child: ListTile(

@@ -13,6 +13,7 @@ analyzer:
     - '**/*.g.dart'
     - lib/l10n/**/*.dart
     - build/**
+    - ios/**
   errors:
     todo: ignore
 

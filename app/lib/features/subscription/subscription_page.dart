@@ -44,7 +44,7 @@ class _PlanCard extends StatelessWidget {
   Widget build(BuildContext context) => Card(
         child: ListTile(
           title: Row(mainAxisSize: MainAxisSize.min, children: [
-            Text(title),
+            Flexible(child: Text(title)),
             if (recommended)
               const Label(color: Colors.teal, child: Text('Best / Recomendada')),
           ]),
@@ -67,8 +67,7 @@ class _RestoreAndCancel extends StatelessWidget {
           Expanded(
             child: TextButton(
               onPressed: () async {
-                final info = await Purchases.restorePurchases();
-                if (info != null) Purchases.setCustomerInfo(info);
+                await Purchases.restorePurchases();
               },
               child: const Text('Restore / Recuperar'),
             ),

@@ -31,13 +31,13 @@ class SerenoRouter {
     return GoRouter(
       initialLocation: '/home',
       routes: [
-        ShellRouter(
-          builder: (context, state, shell) => const _ShellScaffold(),
+        ShellRoute(
+          builder: (context, state, shell) => _ShellScaffold(shell: shell),
           routes: [
             GoRoute(path: '/home', builder: (_, __) => const HomePage()),
             GoRoute(path: '/courses', builder: (_, __) => const CoursesPage()),
             GoRoute(path: '/emergency', builder: (_, __) => const PanicEmergencyPage()),
-            GoRoute(path: '/account', builder: (_, __) => const SubscriptionPage()),
+            GoRoute(path: '/account', builder: (_, __) => SubscriptionPage()),
           ],
         ),
       ],
@@ -47,22 +47,29 @@ class SerenoRouter {
 
 /// Bottom-nav shell. Emergency is a dedicated tab so panic help is always 1 tap away.
 class _ShellScaffold extends StatelessWidget {
-  const _ShellScaffold();
+  const _ShellScaffold({required this.shell});
+  final Widget shell;
+
+  static const _routes = ['/home', '/courses', '/emergency', '/account'];
+
+  int _selectedIndex(BuildContext context) {
+    final location = GoRouterState.of(context).uri.toString();
+    final i = _routes.indexWhere((r) => location.startsWith(r));
+    return i < 0 ? 0 : i;
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
-        body: const Placeholder(),
+        body: shell,
         bottomNavigationBar: NavigationBar(
-          selectedIndex: 0,
+          selectedIndex: _selectedIndex(context),
           destinations: const [
             NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
             NavigationDestination(icon: Icon(Icons.explore), label: 'Practice'),
-            // Emergency is deliberately prominent and color-accented.
             NavigationDestination(icon: Icon(Icons.favorite), label: 'Emergency'),
             NavigationDestination(icon: Icon(Icons.person), label: 'Account'),
           ],
-          onDestinationSelected: (i) {
-            context.go(['/home', '/courses', '/emergency', '/account'][i]);
-          },
+          onDestinationSelected: (i) => context.go(_routes[i]),
         ),
       );
 }
